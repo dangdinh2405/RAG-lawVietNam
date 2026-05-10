@@ -1,0 +1,171 @@
+{
+  "name": "Hệ thống RAG Đột phá cho Pháp luật Việt Nam",
+  "children": [
+    {
+      "name": "Nền tảng Ngữ liệu (Dataset)",
+      "children": [
+        {
+          "name": "Nguồn th1nhng0/vietnamese-legal-documents"
+        },
+        {
+          "name": "Cấu hình dữ liệu",
+          "children": [
+            {
+              "name": "Metadata (16 trường siêu dữ liệu)"
+            },
+            {
+              "name": "Content (Mã HTML thô)"
+            },
+            {
+              "name": "Relationships (Mối quan hệ pháp lý)"
+            },
+            {
+              "name": "Legacy (Dữ liệu cũ đối chiếu)"
+            }
+          ]
+        },
+        {
+          "name": "Xử lý văn bản",
+          "children": [
+            {
+              "name": "Phân tích cú pháp AST (DOM Parser)"
+            },
+            {
+              "name": "Bảo toàn cấu trúc HTML/Markdown"
+            },
+            {
+              "name": "Chuẩn hóa Unicode tiếng Việt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kiến trúc Lập chỉ mục Phân cấp",
+      "children": [
+        {
+          "name": "Hạn chế của Naive Chunking"
+        },
+        {
+          "name": "Phân tách ngữ nghĩa hướng cấu trúc"
+        },
+        {
+          "name": "Gắn nhãn phả hệ (Luật > Chương > Điều > Khoản > Điểm)"
+        },
+        {
+          "name": "Gắn ngữ cảnh động vào khối dữ liệu"
+        }
+      ]
+    },
+    {
+      "name": "Temporal GraphRAG Modeling",
+      "children": [
+        {
+          "name": "Thực thể Đồ thị (Neo4j)",
+          "children": [
+            {
+              "name": "Nodes: Document, Component, Concept"
+            },
+            {
+              "name": "Edges: PART_OF, CITE, AMEND, REPEAL"
+            }
+          ]
+        },
+        {
+          "name": "Nút Hành động (Action Nodes)",
+          "children": [
+            {
+              "name": "Quản lý vòng đời quy định"
+            },
+            {
+              "name": "Truy xuất định tuyến nhận thức thời gian"
+            }
+          ]
+        },
+        {
+          "name": "Suy luận đa bước (Multi-hop)"
+        }
+      ]
+    },
+    {
+      "name": "Truy xuất Hỗn hợp Đa chiều",
+      "children": [
+        {
+          "name": "Giai đoạn 1: Tuyển tập ứng viên",
+          "children": [
+            {
+              "name": "BM25 (Lexical Search)"
+            },
+            {
+              "name": "BGE-M3 (Dense Vector - 8192 tokens)"
+            },
+            {
+              "name": "Semi-Hard Negative Mining"
+            },
+            {
+              "name": "Alpha-Fusion (0.6 - 0.8)"
+            }
+          ]
+        },
+        {
+          "name": "Giai đoạn 2: Xếp hạng lại",
+          "children": [
+            {
+              "name": "Cross-Encoder (Word-level attention)"
+            },
+            {
+              "name": "BGE-Reranker-v2-m3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Đánh giá Hiệu năng (Evaluation)",
+      "children": [
+        {
+          "name": "Dữ liệu tổng hợp (Synthetic Data)",
+          "children": [
+            {
+              "name": "SDG Hub Pipeline"
+            },
+            {
+              "name": "LLM-as-a-judge (Thẩm định Triplet)"
+            }
+          ]
+        },
+        {
+          "name": "Thang đo IR (ranx + Numba)",
+          "children": [
+            {
+              "name": "Hit Rate@10"
+            },
+            {
+              "name": "MRR@10"
+            },
+            {
+              "name": "Recall@10"
+            },
+            {
+              "name": "NDCG@10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Điều phối Tác tử (Agentic RAG)",
+      "children": [
+        {
+          "name": "Router Agent (Định hướng chiến lược)"
+        },
+        {
+          "name": "Definition Agent (Mở rộng truy vấn)"
+        },
+        {
+          "name": "Generator Agent (Sinh văn bản và trích dẫn)"
+        }
+      ]
+    }
+  ]
+}
